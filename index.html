@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debjyoti Das Adhikary · AI Research Scientist</title>
+<meta name="description" content="Debjyoti Das Adhikary, Ph.D. candidate at IIT Kharagpur. Research on reliable multimodal AI, object-grounded captioning and RL for LLMs on TPUs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F4F1;
+    --ink: #18212B;
+    --muted: #5B6672;
+    --rule: #D3D9D4;
+    --grounded: #0F766E;
+    --grounded-soft: #D7ECE8;
+    --struck: #A21D52;
+    --sans: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --measure: 40rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.62;
+  }
+  a { color: inherit; text-decoration-color: var(--grounded); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  a:hover { color: var(--grounded); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--grounded); outline-offset: 3px; border-radius: 2px; }
+
+  .page { max-width: 68rem; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; align-items: center; }
+  .hero h1 {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.25rem;
+  }
+  .hero .role { font-family: var(--sans); font-size: 1.2rem; font-weight: 500; margin: 0 0 0.35rem; }
+  .hero .inst { color: var(--muted); margin: 0 0 1.75rem; }
+  .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-family: var(--sans); font-size: 0.98rem; }
+
+  /* The rectification figure */
+  .figure { margin: 0; }
+  .frame { position: relative; aspect-ratio: 16 / 10; background: #E3E8E4; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .shape { fill: #CCD4CF; }
+  .box rect { fill: none; stroke: var(--grounded); stroke-width: 2; }
+  .box text { font-family: var(--sans); font-size: 13px; font-weight: 600; fill: #fff; }
+  .box .tag { fill: var(--grounded); stroke: none; }
+  .caption-pair { margin-top: 1.1rem; font-size: 1.12rem; line-height: 1.55; }
+  .caption-pair p { margin: 0; }
+  .cap-label { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-bottom: 0.15rem !important; }
+  del.halluc { color: var(--struck); text-decoration-thickness: 2px; text-decoration-color: var(--struck); }
+  ins.added { text-decoration: none; background: var(--grounded-soft); color: var(--grounded); padding: 0 0.2em; border-radius: 2px; box-shadow: inset 0 -2px 0 var(--grounded); white-space: nowrap; }
+  .fig-note { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+  .replay { font: inherit; color: var(--grounded); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* One orchestrated moment: boxes land, then the caption is corrected. */
+  .play .box { opacity: 0; animation: land 0.45s ease-out forwards; }
+  .play .box:nth-of-type(1) { animation-delay: 0.3s; }
+  .play .box:nth-of-type(2) { animation-delay: 0.6s; }
+  .play .box:nth-of-type(3) { animation-delay: 0.9s; }
+  .play .box:nth-of-type(4) { animation-delay: 1.2s; }
+  .play del.halluc { text-decoration-color: transparent; color: var(--ink); animation: strike 0.5s ease-out 1.8s forwards; }
+  .play ins.added { opacity: 0; animation: appear 0.5s ease-out forwards; }
+  .play ins.added.a1 { animation-delay: 2.3s; }
+  .play ins.added.a2 { animation-delay: 2.7s; }
+  @keyframes land { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+  @keyframes strike { to { text-decoration-color: var(--struck); color: var(--struck); } }
+  @keyframes appear { to { opacity: 1; } }
+  .play .box { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) {
+    .play .box, .play del.halluc, .play ins.added { animation: none; opacity: 1; }
+    .play del.halluc { text-decoration-color: var(--struck); color: var(--struck); }
+    .replay { display: none; }
+  }
+
+  /* ---------- Sections ---------- */
+  main { margin-top: 5.5rem; }
+  section { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2.5rem; padding: 2.75rem 0; border-top: 1px solid var(--rule); }
+  section > h2 { font-family: var(--sans); font-size: 1.15rem; font-weight: 600; margin: 0.15rem 0 0; letter-spacing: -0.005em; }
+  .body { max-width: var(--measure); }
+  .body > p:first-child { margin-top: 0; }
+  .body p { margin: 0 0 1rem; }
+  .lede { font-size: 1.2rem; line-height: 1.55; }
+
+  h3 { font-family: var(--sans); font-size: 1.1rem; font-weight: 600; line-height: 1.3; margin: 0 0 0.35rem; }
+  .meta { font-family: var(--sans); font-size: 0.92rem; color: var(--muted); margin: 0 0 0.6rem; }
+  ul.points { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+  ul.points li { margin-bottom: 0.35rem; }
+  ul.points li::marker { color: var(--grounded); }
+
+  /* Research lineage: a real sequence, each paper builds on the last */
+  .lineage { list-style: none; margin: 1.5rem 0 0; padding: 0; position: relative; }
+  .lineage::before { content: ""; position: absolute; left: 5px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--grounded-soft); }
+  .lineage li { position: relative; padding-left: 2rem; margin-bottom: 1.6rem; }
+  .lineage li:last-child { margin-bottom: 0; }
+  .lineage li::before { content: ""; position: absolute; left: 0; top: 0.45rem; width: 12px; height: 12px; border: 2px solid var(--grounded); background: var(--paper); border-radius: 2px; }
+  .lineage p { margin: 0; }
+
+  /* Dated entries */
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries > li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.75rem; }
+  .entries > li:last-child { margin-bottom: 0; }
+  .when { font-family: var(--sans); font-size: 0.92rem; color: var(--muted); padding-top: 0.12rem; font-variant-numeric: tabular-nums; }
+  .entries h3 { font-size: 1.04rem; }
+  .authors { color: var(--muted); font-size: 0.97rem; margin: 0.1rem 0 0.2rem; }
+  .venue { font-style: italic; margin: 0; }
+  .links { font-family: var(--sans); font-size: 0.92rem; margin: 0.35rem 0 0; display: flex; gap: 1rem; }
+
+  .pr { font-family: var(--sans); font-weight: 600; }
+
+  dl.skills { margin: 0; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.75rem 1.5rem; }
+  dl.skills dt { font-family: var(--sans); font-weight: 600; font-size: 0.98rem; }
+  dl.skills dd { margin: 0; }
+
+  footer { border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 1rem; font-family: var(--sans); font-size: 0.92rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  @media (max-width: 860px) {
+    .page { padding-top: 3rem; }
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+    main { margin-top: 3.5rem; }
+    section { grid-template-columns: 1fr; gap: 1rem; padding: 2.25rem 0; }
+  }
+  @media (max-width: 520px) {
+    .entries > li { grid-template-columns: 1fr; gap: 0.2rem; }
+    dl.skills { grid-template-columns: 1fr; gap: 0.2rem; }
+    dl.skills dd { margin-bottom: 0.8rem; }
+  }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .figure, .replay { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .page { padding: 0; }
+    main { margin-top: 1.5rem; }
+    section { padding: 1rem 0; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div>
+      <h1>Debjyoti<br>Das Adhikary</h1>
+      <p class="role">AI Research Scientist</p>
+      <p class="inst">Ph.D. candidate, Computer Science and Engineering, IIT Kharagpur</p>
+      <ul class="contact">
+        <li><a href="mailto:debjyoti.das.adhikary@kgpian.iitkgp.ac.in">Email</a></li>
+        <li><a href="https://linkedin.com/in/debjyoti-das-adhikary">LinkedIn</a></li>
+        <li><a href="https://github.com/NovaSky-AI/SkyRL/pull/2591">SkyRL PR</a></li>
+        <li><a href="https://orcid.org/0009-0004-3086-4501">ORCID</a></li>
+        <li><a href="DEBJYOTI_IITKGP_CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+
+    <figure class="figure play" id="demo" aria-label="Illustration of object-grounded caption rectification">
+      <div class="frame">
+        <svg viewBox="0 0 640 400" role="img" aria-label="A video frame with detected objects: woman, baby, couch, bottle">
+          <rect class="shape" x="40" y="250" width="560" height="110" rx="10"/>
+          <rect class="shape" x="70" y="200" width="500" height="70" rx="14"/>
+          <circle class="shape" cx="250" cy="105" r="38"/>
+          <rect class="shape" x="200" y="140" width="110" height="130" rx="30"/>
+          <circle class="shape" cx="365" cy="175" r="24"/>
+          <rect class="shape" x="335" y="195" width="62" height="70" rx="22"/>
+          <rect class="shape" x="420" y="150" width="18" height="52" rx="6"/>
+
+          <g class="box"><rect x="185" y="58" width="140" height="222"/><rect class="tag" x="185" y="40" width="58" height="18"/><text x="191" y="53">woman</text></g>
+          <g class="box"><rect x="326" y="142" width="80" height="128"/><rect class="tag" x="326" y="124" width="46" height="18"/><text x="332" y="137">baby</text></g>
+          <g class="box"><rect x="412" y="142" width="34" height="68"/><rect class="tag" x="412" y="124" width="56" height="18"/><text x="418" y="137">bottle</text></g>
+          <g class="box"><rect x="36" y="192" width="568" height="172"/><rect class="tag" x="36" y="364" width="52" height="18"/><text x="42" y="377">couch</text></g>
+        </svg>
+      </div>
+      <div class="caption-pair">
+        <p class="cap-label">Caption, after rectification</p>
+        <p>A woman is sitting on a couch with <del class="halluc">a cat</del> <ins class="added a1">a baby</ins>, <ins class="added a2">holding a bottle</ins>.</p>
+      </div>
+      <figcaption class="fig-note">
+        <span>An illustration of my research: captions checked against what the detector actually finds.</span>
+        <button class="replay" type="button" id="replay">Replay</button>
+      </figcaption>
+    </figure>
+  </header>
+
+  <main>
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="body">
+        <p class="lede">I make multimodal AI more reliable. Vision-language models often describe things that are not in the image and leave out things that are. My Ph.D. work builds post-hoc rectification frameworks that cross-check a model's output against object-grounded visual evidence, removing what is not there and adding what was missed, without retraining the underlying model.</p>
+        <p>I am a final-year Ph.D. candidate at IIT Kharagpur, advised by Prof. Aritra Hazra and Prof. Partha Pratim Chakrabarti, with four peer-reviewed publications, three as first author. More recently I have worked on reinforcement learning for large language models on Google Cloud TPUs.</p>
+        <p>I am looking for AI/ML Research Scientist, Applied Scientist and Research Engineer roles in multimodal and generative AI.</p>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <div class="body">
+        <p>Each framework sits on top of an existing model and builds on the one before it.</p>
+        <ol class="lineage">
+          <li>
+            <h3>ReFrame: images</h3>
+            <p>A generic rectification framework built on Mask R-CNN that plugs into image captioning, visual question answering and GPT-4 prompting. On MSCOCO it made captions substantially more complete and less inconsistent, and still improved consistency on top of GPT-4.</p>
+          </li>
+          <li>
+            <h3>ReCap: video</h3>
+            <p>A two-stage video captioning framework: recursive rectified decoding over frames using YOLOv8 detections, then GPT-4 summarization into one video caption. Introduced metrics for temporal inconsistency and completeness, and outperformed mPLUG-2 on MSRVTT and MSVD.</p>
+          </li>
+          <li>
+            <h3>ProCap: prominence</h3>
+            <p>Ranks detected objects by how prominent they are in the video and refines the caption iteratively, so the most important missing objects are added first. Validated with automatic metrics and a human study.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="tpu" aria-labelledby="tpu-h">
+      <h2 id="tpu-h">RL for LLMs on TPU</h2>
+      <div class="body">
+        <h3>Porting SkyRL to Google Cloud TPU</h3>
+        <p class="meta">Holbox.ai, 2026</p>
+        <p>Brought SkyRL, an open-source RL framework for LLMs, to TPU v6e through TorchTPU.</p>
+        <ul class="points">
+          <li>Built a device layer that routes the FSDP2 trainer's GPU-only calls to TPU, fixed TorchTPU limitations in FSDP2 and Qwen3.5, and wrote a weight sync that needs no CUDA plus a TPU rollout server.</li>
+          <li>Ran full GRPO training of Qwen3.5-4B on a single v6e-8; DS-1000 pass@1 rose from 28% to 35% in 20 steps.</li>
+          <li>Built the DS-1000 reward: a sandbox that runs the benchmark's own tests, checked against the official published scores.</li>
+          <li>Contributed upstream as <a class="pr" href="https://github.com/NovaSky-AI/SkyRL/pull/2591">NovaSky-AI/SkyRL #2591</a>, which passes the project's CI.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="pub-h">
+      <h2 id="pub-h">Publications</h2>
+      <div class="body">
+        <ol class="entries" reversed>
+          <li>
+            <span class="when">Preprint</span>
+            <div>
+              <h3>ProCap: Prominence-guided Object Rectification for Faithful and Comprehensive Video Captioning</h3>
+              <p class="authors">Debjyoti Das Adhikary, Aritra Hazra, Partha Pratim Chakrabarti</p>
+              <p class="venue">Under review, IEEE Transactions on Multimedia</p>
+              <p class="links"><a href="https://arxiv.org/abs/2607.21022">arXiv</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2025</span>
+            <div>
+              <h3>ReCap: Rectified and Comprehensive Video Captioning via Object-Grounded Frame Summarization</h3>
+              <p class="authors">Debjyoti Das Adhikary, Aritra Hazra, Partha Pratim Chakrabarti</p>
+              <p class="venue">Asian Conference on Pattern Recognition (ACPR 2025), Springer LNCS</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2024</span>
+            <div>
+              <h3>ReFrame: Rectification Framework for Image Explaining Architectures</h3>
+              <p class="authors">Debjyoti Das Adhikary, Aritra Hazra, Partha Pratim Chakrabarti</p>
+              <p class="venue">CODS-COMAD 2024, ACM</p>
+              <p class="links"><a href="https://doi.org/10.1145/3703323.3703332">ACM DL</a><a href="https://arxiv.org/abs/2506.18272">arXiv</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2020</span>
+            <div>
+              <h3>Applying over 100 Classifiers for Churn Prediction in Telecom Companies</h3>
+              <p class="authors">Debjyoti Das Adhikary, Deepak Gupta</p>
+              <p class="venue">Multimedia Tools and Applications</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2019</span>
+            <div>
+              <h3>Ensemble Learning Models for Churn Prediction</h3>
+              <p class="authors">Debjyoti Das Adhikary, Deepak Gupta</p>
+              <p class="venue">ICDECS 2019</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <div class="body">
+        <ol class="entries">
+          <li>
+            <span class="when">Aug 2026 to Nov 2026</span>
+            <div>
+              <h3>Research Intern, Holbox.ai</h3>
+              <p class="meta">Ahmedabad</p>
+              <p>Surgical video understanding for the Orena Challenge (Frame Track): generating operative notes from surgical tool and phase recognition. Also ported SkyRL to TPU, worked on porting the Miles RL framework to TPU, and compared TPU and AWS Trainium approaches.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Sep 2025 to Mar 2026</span>
+            <div>
+              <h3>Research Fellow, mySATHI Foundation 4C R&amp;D Fellowship</h3>
+              <p class="meta">IIT Kharagpur</p>
+              <p>One of four fellows in the IIT Kharagpur cohort. Applied AI/ML and psychometrics to build an explainable Computer Adaptive Testing platform for critical thinking, creativity, communication and collaboration.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Ongoing</span>
+            <div>
+              <h3>Teaching Assistant, IIT Kharagpur Executive Education</h3>
+              <p>Strategic Technology Leadership in the AI Era.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Jan 2017 to May 2017</span>
+            <div>
+              <h3>Intern, PlanetEarthlings.org</h3>
+              <p class="meta">Ahmedabad</p>
+              <p>Built data preprocessing pipelines for a cross-platform educational game and supported market analysis.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <div class="body">
+        <dl class="skills">
+          <dt>Research areas</dt>
+          <dd>Multimodal learning, vision-language models, LLMs, RL for LLMs (GRPO), video understanding, object detection and segmentation, explainable AI, evaluation metric design</dd>
+          <dt>Frameworks</dt>
+          <dd>Python, PyTorch, PyTorch FSDP2, TorchTPU, TensorFlow, Keras, Hugging Face Transformers, scikit-learn, OpenCV, YOLOv8, Mask R-CNN, Pandas, NumPy</dd>
+          <dt>Compute and tools</dt>
+          <dd>Google Cloud TPU v6e, GCP, AWS, Docker, SLURM, Git, Jupyter, LaTeX, MATLAB, R, Weka</dd>
+          <dt>Methods</dt>
+          <dd>Prompt engineering, fine-tuning, ablation studies, benchmarking, experimental design, statistical analysis, peer review</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="edu-h">
+      <h2 id="edu-h">Education and honours</h2>
+      <div class="body">
+        <ol class="entries">
+          <li>
+            <span class="when">2020 to 2026</span>
+            <div><h3>Ph.D., Computer Science and Engineering</h3><p class="meta">Indian Institute of Technology Kharagpur</p></div>
+          </li>
+          <li>
+            <span class="when">2018 to 2020</span>
+            <div><h3>M.Tech, Gold Medalist</h3><p class="meta">National Institute of Technology Arunachal Pradesh, CGPA 9.12</p></div>
+          </li>
+          <li>
+            <span class="when">2013 to 2017</span>
+            <div><h3>B.Tech</h3><p class="meta">Indus Institute of Technology and Engineering, Gujarat, CGPA 8.27</p></div>
+          </li>
+        </ol>
+        <ul class="points" style="margin-top:1.75rem">
+          <li>Gold Medal for academic excellence, M.Tech (2020)</li>
+          <li>UGC-NET JRF 2019, 99.93 percentile</li>
+          <li>GATE 2020 (CS), AIR 7326; GATE 2018 (CS), AIR 5793</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Debjyoti Das Adhikary, IIT Kharagpur</span>
+    <a href="mailto:debjyoti.das.adhikary@kgpian.iitkgp.ac.in">debjyoti.das.adhikary@kgpian.iitkgp.ac.in</a>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var fig = document.getElementById('demo');
+    var btn = document.getElementById('replay');
+    if (!fig || !btn) return;
+    btn.addEventListener('click', function () {
+      fig.classList.remove('play');
+      void fig.offsetWidth;
+      fig.classList.add('play');
+    });
+  })();
+</script>
+</body>
+</html>
